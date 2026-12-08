@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.0.5/swiper-bundle.min.css" />
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
@@ -45,6 +46,16 @@
         .yuan-photo { object-position: 50% 5%; }
         .speaker-duo-photo { width: 96px; height: 96px; border-radius: 999px; margin: 0 auto 1rem; object-fit: cover; object-position: 50% 15%; }
         .tba-box { border: 2px dashed #c4b5fd; background: #f5f3ff; color: #6d28d9; border-radius: 12px; padding: 2.5rem; text-align: center; font-size: 1.5rem; font-weight: 800; }
+        .swiper { width: 100%; aspect-ratio: 3 / 2; border-radius: 0.75rem; overflow: hidden; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); }
+        .swiper-button-next, .swiper-button-prev { color: white; background: rgba(0, 0, 0, 0.3); width: 40px; height: 40px; border-radius: 50%; transition: all 0.3s ease; }
+        .swiper-button-next::after, .swiper-button-prev::after { font-size: 20px; }
+        .swiper-button-next:hover, .swiper-button-prev:hover { background: rgba(0, 0, 0, 0.6); }
+        .swiper-pagination-bullet { background: rgba(255, 255, 255, 0.5); opacity: 1; }
+        .swiper-pagination-bullet-active { background: white; }
+        @media (max-width: 768px) {
+            .swiper-button-next, .swiper-button-prev { width: 30px; height: 30px; }
+            .swiper-button-next::after, .swiper-button-prev::after { font-size: 16px; }
+        }
     </style>
 </head>
 
@@ -69,6 +80,7 @@
                 <a href="#dataset">Dataset</a>
                 <a href="#evaluation">Evaluation</a>
                 <a href="#organizers">Organizers</a>
+                <a href="#highlights">Highlights</a>
             </nav>
             <button id="mobile-menu-button" class="lg:hidden p-2 rounded-lg hover:bg-gray-100" type="button" aria-label="Open menu">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
@@ -85,6 +97,7 @@
             <a href="#dataset" class="block py-3 text-gray-600 hover:text-purple-600">Dataset</a>
             <a href="#evaluation" class="block py-3 text-gray-600 hover:text-purple-600">Evaluation</a>
             <a href="#organizers" class="block py-3 text-gray-600 hover:text-purple-600">Organizers</a>
+            <a href="#highlights" class="block py-3 text-gray-600 hover:text-purple-600">Highlights</a>
         </div>
     </header>
 
@@ -568,6 +581,28 @@
                 </div>
             </section>
 
+            <section id="highlights" class="pt-20">
+                <h2 class="section-heading inline-block">Highlights</h2>
+                <div class="glass-card rounded-2xl p-4">
+                    <div class="swiper mySwiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <img src="assets/images/highlight-award-picomr.jpg" alt="Compression Track 1st Place Award — PICOMR" class="rounded-xl object-cover w-full h-full">
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="assets/images/highlight-award-metaverseai.jpg" alt="Sparse-View Track 1st Place Award — MetaverseAI" class="rounded-xl object-cover w-full h-full">
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="assets/images/highlight-award-sparsesight.jpg" alt="Sparse-View Track 2nd Place Award — SparseSight" class="rounded-xl object-cover w-full h-full">
+                            </div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div>
+                    </div>
+                </div>
+            </section>
+
             <section id="contact" class="pt-20">
                 <h2 class="section-heading inline-block">Contact</h2>
                 <div class="glass-card text-center rounded-2xl p-8 max-w-2xl mx-auto mt-8">
@@ -589,6 +624,26 @@
         const button = document.getElementById('mobile-menu-button');
         const menu = document.getElementById('mobile-menu');
         if (button && menu) button.addEventListener('click', () => menu.classList.toggle('hidden'));
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11.0.5/swiper-bundle.min.js"></script>
+    <script>
+        const highlightsSwiper = new Swiper('.mySwiper', {
+            loop: true,
+            spaceBetween: 30,
+            centeredSlides: true,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+        });
     </script>
 </body>
 </html>
